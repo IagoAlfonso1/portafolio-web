@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iago Alfonso — Soporte Técnico IT & Desarrollo Web</title>
+  <meta name="description" content="Portfolio de Iago Alfonso, Soporte Técnico IT e Ingeniero en Informática (UCEMA), con base en soporte remoto, redes, SQL y desarrollo web básico. Buenos Aires, Argentina.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Iago Alfonso — Soporte Técnico IT & Desarrollo Web">
+  <meta property="og:description" content="Portfolio de Iago Alfonso, Soporte Técnico IT e Ingeniero en Informática (UCEMA). Disponibilidad inmediata.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon (placeholder) -->
+  <!-- TODO: reemplazar con favicon real -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>IA</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="#hero" class="navbar__brand">Iago Alfonso</a>
+
+      <button class="navbar__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú de navegación">
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </button>
+
+      <nav class="navbar__nav" id="navMenu" aria-label="Navegación principal">
+        <ul class="navbar__list">
+          <li><a href="#sobre-mi" class="navbar__link">Sobre mí</a></li>
+          <li><a href="#habilidades" class="navbar__link">Habilidades</a></li>
+          <li><a href="#experiencia" class="navbar__link">Experiencia</a></li>
+          <li><a href="#proyectos" class="navbar__link">Proyectos</a></li>
+          <li><a href="#certificados" class="navbar__link">Certificados</a></li>
+          <li><a href="#servicios" class="navbar__link">Servicios</a></li>
+          <li><a href="#busco-trabajo" class="navbar__link">Busco trabajo de</a></li>
+          <li><a href="#contacto" class="navbar__link navbar__link--cta">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <section id="hero" class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Disponibilidad inmediata</p>
+          <h1 class="hero__title">Iago Alfonso</h1>
+          <p class="hero__subtitle">Soporte Técnico IT · Ingeniero en Informática (UCEMA)</p>
+          <p class="hero__location">📍 Buenos Aires, Argentina</p>
+          <div class="hero__actions">
+            <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+            <a href="#contacto" class="btn btn--secondary">Contactame</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="placeholder placeholder--avatar" role="img" aria-label="Foto de perfil de Iago Alfonso — placeholder 400x400px">
+            <span>Foto de perfil<br>400×400px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="section">
+      <div class="container">
+        <h2 class="section__title">Sobre mí</h2>
+        <p class="section__lead section__lead--full">
+          Soporte Técnico IT con experiencia en asistencia a usuarios, diagnóstico y
+          resolución de incidencias de hardware y software, soporte remoto (AnyDesk,
+          TeamViewer), gestión administrativa y atención al cliente. Ingeniero en
+          Informática (UCEMA) — carrera y tesis finalizadas en febrero de 2026, título en
+          trámite administrativo. Certificación Technical Support Fundamentals de Google
+          (Coursera), con base sólida en sistemas operativos, redes, seguridad básica y
+          fundamentos de administración de TI. Conocimientos prácticos en SQL (consultas,
+          JOINs, vistas, índices, triggers), Git/GitHub y nociones de desarrollo web.
+          Disponibilidad inmediata para incorporación.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 3. HABILIDADES ============ -->
+    <section id="habilidades" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Habilidades</h2>
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Soporte técnico</h3>
+            <ul class="skill-card__list">
+              <li>Diagnóstico y resolución de incidencias de hardware/software</li>
+              <li>Asistencia a usuarios</li>
+              <li>Soporte remoto (AnyDesk, TeamViewer)</li>
+              <li>Configuración y mantenimiento de equipos</li>
+              <li>Documentación técnica</li>
+              <li>Escalamiento de casos</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Sistemas operativos</h3>
+            <ul class="skill-card__list">
+              <li>Windows (soporte y configuración)</li>
+              <li>Nociones básicas de Linux</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Redes básicas</h3>
+            <ul class="skill-card__list">
+              <li>TCP/IP, DNS, conectividad</li>
+              <li>Diagnóstico con ping/traceroute</li>
+              <li>Troubleshooting de red inicial</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Bases de datos</h3>
+            <ul class="skill-card__list">
+              <li>SQL, SQL Server, MySQL</li>
+              <li>Consultas, JOINs, vistas, índices, triggers</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Herramientas y ofimática</h3>
+            <ul class="skill-card__list">
+              <li>Microsoft Office</li>
+              <li>Excel (avanzado en carga y gestión de datos)</li>
+              <li>Git/GitHub</li>
+              <li>VS Code</li>
+              <li>DBeaver</li>
+              <li>Correo electrónico y navegadores web</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Programación básica</h3>
+            <ul class="skill-card__list">
+              <li>Python, Django</li>
+              <li>JavaScript, Node.js</li>
+              <li>HTML, CSS, Bootstrap</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card__title">Idiomas</h3>
+            <ul class="skill-card__list">
+              <li>Español (nativo)</li>
+              <li>Inglés (intermedio/técnico)</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. EXPERIENCIA LABORAL ============ -->
+    <section id="experiencia" class="section">
+      <div class="container">
+        <h2 class="section__title">Experiencia laboral</h2>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-item__header">
+              <h3 class="timeline-item__role">Asistente Administrativo / Atención al Cliente</h3>
+              <p class="timeline-item__company">Mutual 16 de Septiembre</p>
+              <p class="timeline-item__dates">Oct. 2023 – Dic. 2025</p>
+            </div>
+            <ul class="timeline-item__list">
+              <li>Atención a clientes vía mail y teléfono para cotización y gestión de solicitudes de préstamos.</li>
+              <li>Verificación telefónica de datos de clientes previo a la aprobación de operaciones.</li>
+              <li>Carga y actualización de datos de clientes en planillas Excel.</li>
+              <li>Procesamiento y seguimiento de transferencias asociadas a la operatoria de préstamos.</li>
+              <li>Envío y control de documentación requerida para cada trámite.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-item__header">
+              <h3 class="timeline-item__role">Soporte Técnico / Asistente Administrativo</h3>
+              <p class="timeline-item__company">Optimicred</p>
+              <p class="timeline-item__dates">2019 – 2020</p>
+            </div>
+            <ul class="timeline-item__list">
+              <li>Soporte técnico informal a compañeros de trabajo: diagnóstico y resolución de incidencias de hardware/software en equipos de oficina.</li>
+              <li>Registro y control de dispositivos asignados al personal.</li>
+              <li>Tareas administrativas y de gestión externa (trámites bancarios y diligencias varias).</li>
+              <li>Configuración y mantenimiento básico de equipos.</li>
+              <li>Realización de backups y tareas básicas de resguardo de información según procedimientos internos.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item timeline-item--note">
+            <div class="timeline-item__header">
+              <h3 class="timeline-item__role">Dedicación full-time a los estudios</h3>
+              <p class="timeline-item__dates">2020 – 2023</p>
+            </div>
+            <p class="timeline-item__text">Dedicación full-time a la finalización de la carrera de Ingeniería en Informática.</p>
+          </article>
+        </div>
+
+        <div class="education">
+          <h3 class="education__title">Educación</h3>
+          <p class="education__degree">Ingeniería en Informática — UCEMA, Argentina — 2020–2026</p>
+          <p class="education__text">
+            Carrera y tesis completadas (40/40 materias aprobadas + tesis defendida en
+            febrero de 2026). Título en trámite administrativo ante la facultad.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PROYECTOS ============ -->
+    <section id="proyectos" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Proyectos</h2>
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">ENIKIO — Proyecto de Tesis</h3>
+                <span class="badge badge--progress">En finalización</span>
+              </div>
+              <p class="project-card__dates">Oct. 2025 – Feb. 2026</p>
+              <p class="project-card__text">
+                Plataforma digital para gestión de procesos vinculados a alquileres, con
+                módulos de usuarios, permisos, documentación y soporte a usuarios.
+                Proyecto orientado a digitalización de procesos, trazabilidad de
+                información y gestión documental.
+              </p>
+              <ul class="project-card__stack">
+                <li>JavaScript</li>
+                <li>Node.js</li>
+                <li>SQL Server</li>
+                <li>Prisma</li>
+                <li>Figma</li>
+              </ul>
+              <a href="https://github.com/IagoAlfonso1" class="project-card__link" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Aplicación Web Full Stack</h3>
+                <span class="badge badge--progress">En refactorización</span>
+              </div>
+              <p class="project-card__dates">Examen Final, Programación 3 — 2023 (en refactorización 2026)</p>
+              <p class="project-card__text">
+                Proyecto full stack académico con backend, interfaz web, lógica de
+                negocio y base de datos relacional. Actualmente en proceso de
+                reconstrucción y modernización utilizando Claude Code.
+              </p>
+              <ul class="project-card__stack">
+                <li>Python</li>
+                <li>Django</li>
+                <li>SQL Server</li>
+                <li>HTML</li>
+                <li>Bootstrap</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CERTIFICADOS Y CURSOS ============ -->
+    <section id="certificados" class="section">
+      <div class="container">
+        <h2 class="section__title">Certificados y cursos</h2>
+        <div class="certs-grid">
+
+          <article class="cert-card">
+            <div class="placeholder placeholder--badge" role="img" aria-label="Badge de Google/Coursera Technical Support Fundamentals — placeholder 120x120px">
+              <span>Badge<br>120×120px</span>
+            </div>
+            <h3 class="cert-card__title">Technical Support Fundamentals</h3>
+            <p class="cert-card__issuer">Google / Coursera</p>
+            <span class="badge badge--done">Completado — julio 2026</span>
+            <p class="cert-card__text">Fundamentos de soporte técnico, troubleshooting, sistemas operativos, redes, seguridad básica y administración inicial de TI.</p>
+          </article>
+
+          <article class="cert-card">
+            <div class="placeholder placeholder--badge" role="img" aria-label="Badge de AWS Fundamentals — placeholder 120x120px">
+              <span>Badge<br>120×120px</span>
+            </div>
+            <h3 class="cert-card__title">AWS Fundamentals</h3>
+            <p class="cert-card__issuer">Udemy</p>
+            <span class="badge badge--progress">En formación</span>
+          </article>
+
+          <article class="cert-card">
+            <div class="placeholder placeholder--badge" role="img" aria-label="Badge de Pentesting / Seguridad Ofensiva — placeholder 120x120px">
+              <span>Badge<br>120×120px</span>
+            </div>
+            <h3 class="cert-card__title">Pentesting / Seguridad Ofensiva</h3>
+            <p class="cert-card__issuer">Udemy</p>
+            <span class="badge badge--progress">En curso</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. SERVICIOS ============ -->
+    <section id="servicios" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Servicios</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3 class="service-card__title">Soporte técnico remoto</h3>
+            <p class="service-card__text">Asistencia y resolución de incidencias vía AnyDesk / TeamViewer.</p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-card__title">Mantenimiento de equipos</h3>
+            <p class="service-card__text">Configuración y mantenimiento de equipos de escritorio y notebooks.</p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-card__title">Gestión de datos en Excel</h3>
+            <p class="service-card__text">Carga, actualización y organización de datos en planillas Excel.</p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-card__title">Consultas y reportes SQL</h3>
+            <p class="service-card__text">Consultas, JOINs, vistas e índices para reportes y análisis de datos.</p>
+          </article>
+          <article class="service-card">
+            <h3 class="service-card__title">Desarrollo web básico</h3>
+            <p class="service-card__text">Sitios y aplicaciones simples con Python/Django o JavaScript/Node.js.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. BUSCO TRABAJO DE ============ -->
+    <section id="busco-trabajo" class="section busco-trabajo">
+      <div class="container">
+        <h2 class="section__title">Busco trabajo de</h2>
+        <div class="busco-trabajo__cards">
+          <div class="busco-trabajo__card">Soporte Técnico IT / Helpdesk</div>
+          <div class="busco-trabajo__card">Desarrollo Web (junior/trainee)</div>
+          <div class="busco-trabajo__card">Help Desk Jr.</div>
+          <div class="busco-trabajo__card">Analista de Datos Jr.</div>
+          <div class="busco-trabajo__card">Python Jr.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CONTACTO ============ -->
+    <section id="contacto" class="section section--alt">
+      <div class="container">
+        <h2 class="section__title">Contacto</h2>
+        <p class="section__lead">¿Charlamos? Escribime por cualquiera de estos medios o dejame un mensaje.</p>
+
+        <div class="contact-layout">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+              <span class="form-error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+              <span class="form-error" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Título</label>
+              <input type="text" id="title" name="title" required>
+              <span class="form-error" id="titleError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+              <span class="form-error" id="messageError" role="alert"></span>
+            </div>
+
+            <!-- Honeypot antispam: campo oculto, no debe completarse por humanos -->
+            <div class="form-honeypot" aria-hidden="true">
+              <label for="website">No completar este campo</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn--primary" id="submitBtn">Enviar mensaje</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/iago-alfonso/" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">💼</span> LinkedIn
+            </a>
+            <a href="https://github.com/IagoAlfonso1" class="contact-link" target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">💻</span> GitHub
+            </a>
+            <button type="button" class="contact-link contact-link--copy" id="copyEmailBtn" data-email="iago.alfonso79@gmail.com">
+              <span aria-hidden="true">✉️</span> Copiar email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 10. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Iago Alfonso. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Popup chico ("toast") para avisos breves, ej. "Email copiado" -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

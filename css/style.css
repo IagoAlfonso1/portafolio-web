@@ -1,0 +1,799 @@
+/* ==========================================================================
+   Iago Alfonso — Portfolio
+   Hoja de estilos única, organizada por sección. Mobile-first.
+   ========================================================================== */
+
+/* ---------- 1. Reset básico ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+
+/* ---------- 2. Tokens ---------- */
+:root {
+  /* Color — 2 acentos de marca sobre fondo claro */
+  --color-primary: #2563eb;      /* azul */
+  --color-primary-dark: #1d4ed8;
+  --color-accent: #0d9488;       /* teal */
+
+  --color-bg: #ffffff;
+  --color-bg-alt: #f8fafc;
+  --color-text: #1e293b;
+  --color-text-muted: #52606d;   /* AA sobre blanco y sobre #f8fafc */
+  --color-border: #e2e8f0;
+
+  --color-success: #0f766e;
+  --color-success-bg: #ccfbf1;
+  --color-progress: #9a3412;
+  --color-progress-bg: #ffedd5;
+  --color-error: #b91c1c;
+
+  --font-base: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+
+  --navbar-height: 64px;
+  --container-width: 1200px;
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- 3. Accesibilidad: skip link + foco ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius) 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 4. Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+}
+
+.navbar__brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  z-index: 110;
+}
+
+.navbar__toggle-bar {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.navbar__toggle[aria-expanded="true"] .navbar__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navbar__nav {
+  position: fixed;
+  inset: var(--navbar-height) 0 0 0;
+  background: var(--color-bg);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+}
+
+.navbar__nav.is-open {
+  transform: translateX(0);
+}
+
+.navbar__list {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+  gap: 0.25rem;
+}
+
+.navbar__link {
+  display: block;
+  padding: 0.85rem 0.5rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__link--cta {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ---------- 5. Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--color-primary-dark); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.btn--secondary:hover { background: var(--color-bg-alt); }
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  padding-block: 3rem 3.5rem;
+  background: linear-gradient(180deg, var(--color-bg-alt), var(--color-bg));
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  color: var(--color-success); /* teal oscurecido — cumple AA sobre fondo claro */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hero__location {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-bg-alt);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.placeholder--avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+
+.placeholder--badge {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin-inline: auto 1rem;
+  flex-shrink: 0;
+}
+
+/* ---------- 7. Secciones genéricas ---------- */
+.section {
+  padding-block: 3.5rem;
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+.section__title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 1.75rem;
+}
+
+.section__lead {
+  max-width: 65ch;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* "Sobre mí" recorre todo el ancho de la columna principal, sin el
+   recorte a 65ch que usan los leads cortos (ej. Contacto). */
+.section__lead--full {
+  max-width: none;
+}
+
+/* ---------- 8. Habilidades ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.skill-card__title {
+  color: var(--color-primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.skill-card__list li {
+  padding-block: 0.25rem;
+  color: var(--color-text-muted);
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.skill-card__list li::before {
+  content: "•";
+  color: var(--color-accent);
+  position: absolute;
+  left: 0;
+}
+
+/* ---------- 9. Experiencia / Timeline ---------- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-item {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 1.25rem;
+}
+
+.timeline-item--note {
+  border-left-color: var(--color-border);
+}
+
+.timeline-item__role {
+  font-size: 1.1rem;
+  margin-bottom: 0.15rem;
+}
+
+.timeline-item__company {
+  color: var(--color-success); /* teal oscurecido — cumple AA sobre fondo claro */
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.timeline-item__dates {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-item__list li,
+.timeline-item__text {
+  color: var(--color-text-muted);
+  padding-block: 0.2rem;
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.timeline-item__list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+.education {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.education__title {
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.education__degree {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.education__text {
+  color: var(--color-text-muted);
+}
+
+/* ---------- 10. Proyectos ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.project-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.project-card__body {
+  padding: 1.5rem;
+}
+
+.project-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+}
+
+.project-card__dates {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-card__text {
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.project-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-card__stack li {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.project-card__link {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.project-card__link:hover { text-decoration: underline; }
+
+/* ---------- 11. Badges (estado) ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge--done {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--progress {
+  background: var(--color-progress-bg);
+  color: var(--color-progress);
+}
+
+/* ---------- 12. Certificados ---------- */
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.cert-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cert-card__title {
+  font-size: 1.05rem;
+  flex-basis: 100%;
+}
+
+.cert-card__issuer {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  flex-basis: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.cert-card .badge {
+  flex-basis: 100%;
+  margin-bottom: 0.75rem;
+  align-self: flex-start;
+}
+
+.cert-card__text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  flex-basis: 100%;
+}
+
+/* ---------- 13. Servicios ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.service-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border-top: 3px solid var(--color-accent);
+}
+
+.service-card__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.service-card__text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 14. Busco trabajo de ---------- */
+.busco-trabajo {
+  text-align: center;
+}
+
+.busco-trabajo__cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.busco-trabajo__card {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1.25rem 2rem;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---------- 15. Contacto ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  justify-items: center;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  font-weight: 600;
+  flex: 1;
+  font: inherit;
+  color: inherit;
+}
+.contact-link:hover { border-color: var(--color-primary); }
+
+.contact-link--copy[data-copied="true"] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.form-group input:invalid[aria-invalid="true"],
+.form-group textarea:invalid[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.form-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  min-height: 1.1em;
+}
+
+/* Honeypot: oculto visualmente pero accesible a bots que no respetan CSS */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  font-weight: 600;
+  min-height: 1.2em;
+}
+
+.form-status[data-state="success"] { color: var(--color-success); }
+.form-status[data-state="error"] { color: var(--color-error); }
+
+/* ---------- 16. Footer ---------- */
+.footer {
+  background: var(--color-text);
+  color: #cbd5e1;
+  padding-block: 1.75rem;
+  font-size: 0.85rem;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+/* ---------- 16b. Toast (popup chico de aviso, ej. "Email copiado") ---------- */
+.toast {
+  position: fixed;
+  top: calc(var(--navbar-height) + 1rem);
+  left: 50%;
+  z-index: 200;
+  transform: translate(-50%, -150%);
+  background: var(--color-text);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+  max-width: calc(100% - 2rem);
+  text-align: center;
+}
+
+.toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* ---------- 17. Animaciones sutiles al hacer scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Breakpoints — mobile-first (min-width)
+   ========================================================================== */
+
+/* ---------- Tablet (≥768px) ---------- */
+@media (min-width: 768px) {
+  .navbar__toggle { display: none; }
+
+  .navbar__nav {
+    position: static;
+    inset: auto;
+    transform: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .navbar__list {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: 0.5rem;
+  }
+
+  .navbar__link {
+    border-bottom: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .hero__inner {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+  }
+
+  .hero__text { flex: 1; }
+  .hero__actions { justify-content: flex-start; }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .busco-trabajo__cards {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .busco-trabajo__card { width: auto; max-width: none; }
+
+  .contact-links {
+    flex-direction: row;
+  }
+}
+
+/* ---------- Desktop (≥1024px) ---------- */
+@media (min-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero { padding-block: 5rem 6rem; }
+}
